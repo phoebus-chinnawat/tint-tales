@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { create, join, leave, act, view } from './engine.js'
 
-const start = s => act(s, 'host', { type: 'start' })
-const next = s => act(s, 'host', { type: 'next' })
+const start = (s) => act(s, 'host', { type: 'start' })
+const next = (s) => act(s, 'host', { type: 'next' })
 const clue = (s, text = 'ท้องฟ้า') => act(s, s.giver, { type: 'clue', text })
 const guess = (s, id, cell) => act(s, id, { type: 'guess', cell })
 
@@ -41,16 +41,20 @@ test('quick rotates in join order, awards boundaries, handles ties and resets', 
   next(s)
   assert.equal(s.phase, 'end')
   assert.deepEqual(s.winners, ['b'])
-  assert.deepEqual(s.players.map(p => p.score), [6, 0, 7, 5])
+  assert.deepEqual(
+    s.players.map((p) => p.score),
+    [6, 0, 7, 5],
+  )
   assert.throws(() => next(s))
   act(s, 'host', { type: 'reset' })
   assert.equal(s.phase, 'lobby')
-  assert.ok(s.players.every(p => p.score === 0))
+  assert.ok(s.players.every((p) => p.score === 0))
   start(s)
   for (const id of ['host', 'b', 'c']) {
     assert.equal(s.giver, id)
     clue(s)
-    for (const p of s.players) if (!p.observer && p.id !== id) guess(s, p.id, s.target)
+    for (const p of s.players)
+      if (!p.observer && p.id !== id) guess(s, p.id, s.target)
     next(s)
   }
   assert.deepEqual(s.winners, ['host', 'b', 'c'])
@@ -96,11 +100,13 @@ test('invalid inputs, role and phase checks do not advance state', () => {
     for (const type of ['start', 'clue', 'next', 'reset'])
       assert.throws(() => act(s, id, { type, text: 'x' }))
   }
-  for (const text of [null, {}, ' ', 'a'.repeat(61)]) assert.throws(() => clue(s, text))
+  for (const text of [null, {}, ' ', 'a'.repeat(61)])
+    assert.throws(() => clue(s, text))
   assert.deepEqual(s.clues, [])
   clue(s)
   for (const id of ['watch', 'host']) assert.throws(() => guess(s, id, 4))
-  for (const cell of [-1, 96, 1.1, NaN, '0', null]) assert.throws(() => guess(s, 'b', cell))
+  for (const cell of [-1, 96, 1.1, NaN, '0', null])
+    assert.throws(() => guess(s, 'b', cell))
   assert.deepEqual(s.ready, [])
   assert.deepEqual(s.guesses, {})
 })
