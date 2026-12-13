@@ -1,5 +1,7 @@
 # Tint Tales · ใบ้ให้โดน ทายให้ตรงสี!
 
+[เปิดเล่น Tint Tales](https://phoebus-chinnawat.github.io/tint-tales/)
+
 เกมเว็บภาษาไทยสำหรับเพื่อน 2–8 คน มีผู้ชมและแชตอีโมจิ ไม่ต้องสมัครสมาชิก เปิดจากเครื่องที่มี Node.js 24 และ npm
 
 ```sh
